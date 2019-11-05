@@ -1,0 +1,11 @@
+**Q: There is a circular dependency that I did not intentionally create?**
+
+A: First trace the output to find out the circular path. See if you can move some functions/constants into other packages. If not, consider making the entire part a new package/subpackage. If it's a test circular dependency, consider putting current folder's `*_test.go` into a subdirectory `test/`.
+
+**Q: Different module dependencies are conflicting with each other, with either an incompatible or duplicate error?**
+
+A: Use `go mod why <offending-module>` to see which two (or more) files are using conflicting versions. If necessary, make updates in the base modules.
+
+**Q: What's the general guideline for updating modules (mostly upstream from IPFS)?**
+
+A: They should normally only be updated when `go-btfs` pulls upstream updates from `go-ipfs`. In some cases, bug fixes need to be applied to individual modules without updating from `go-ipfs`.
