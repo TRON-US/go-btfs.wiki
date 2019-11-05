@@ -13,3 +13,7 @@ A: They should normally only be updated when `go-btfs` pulls upstream updates fr
 **Q: `go mod tidy` keeps deleting/adding modules in `go.mod` that I do not understand?**
 
 A: Before submitting a PR, always trust the version `go mod tidy` gives you. During local debugging/testing, go may add additional dependencies that are not intended for release.
+
+**Q: There is always an indirect dependency that I cannot remove?**
+
+A: Use `go mod why <that-module>` to see who's pulling it in. If it's from a _test.go file it's OK to ignore. If it's from a normal .go please update dependency paths accordingly.
