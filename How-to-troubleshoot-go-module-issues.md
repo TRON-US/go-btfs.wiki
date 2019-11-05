@@ -9,3 +9,7 @@ A: Use `go mod why <offending-module>` to see which two (or more) files are usin
 **Q: What's the general guideline for updating modules (mostly upstream from IPFS)?**
 
 A: They should normally only be updated when `go-btfs` pulls upstream updates from `go-ipfs`. In some cases, bug fixes need to be applied to individual modules without updating from `go-ipfs`.
+
+**Q: `go mod tidy` keeps deleting/adding modules in `go.mod` that I do not understand?**
+
+A: Before submitting a PR, always trust the version `go mod tidy` gives you. During local debugging/testing, go may add additional dependencies that are not intended for release.
