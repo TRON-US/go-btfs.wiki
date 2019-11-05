@@ -1,0 +1,18 @@
+For example, we need to make changes in 3 repos where `go-btfs` depends on `go-unixfs` depends on `go-btfs-chunker`.
+
+Before making any PRs, make sure local testing works:
+1. Make changes in `go-btfs-chunker`. Make sure `go test ./...` passes.
+2. Modify go.mod in `go-unixfs`, add a line `replace github.com/TRON-US/go-btfs-chunker => ../go-btfs-chunker` at the end. Make sure `go test ./...` passes.
+3. Modify go.mod in `go-btfs`, add a line `replace github.com/TRON-US/go-unixfs => ../go-unixfs` at the end. Under the case that some changes are backwards incompatible, there may also need an additional `replace github.com/TRON-US/go-btfs-chunker => ../go-btfs-chunker`.
+4. `make test_go_test` and `make install` to make sure `go-btfs` works as intended.
+
+For changes that involve underlying module changes, please follow these PR guidelines:
+
+1. Make a PR in the bottom most module. Start from `go-btfs-chunker`.
+    - If the changing module has not been forked by TRON-US:
+        - 1) If the forked repo name contains `ipfs`, e.g., `xxx-ipfs-yyy`, rename to `xxx-btfs-yyy`.
+        - 2) If the forked / existing repo is not public, ask TRON-US owner to change the visibility to public.
+        - 3) After forking, submit PR to update LICENSE, README, and go.mod top-level path.
+        - 4) After merging, tag a release with at least a minor version bump.
+    - Make PR to `go-btfs-chunker`.
+2. After approval and merge, tag a release on `go-btfs-chunker` with at least a patch version bump (consult other team members about a minor or major version bump).
