@@ -19,3 +19,7 @@ A: Before submitting a PR, always trust the version `go mod tidy` gives you. Dur
 **Q: There is always an indirect dependency that I cannot remove?**
 
 A: Use `go mod why <that-module>` to see who's pulling it in. If it's from a _test.go file it's OK to ignore. If it's from a normal .go please update dependency paths accordingly.
+
+**Q: How to update a particular module?**
+
+A: The safest way is to edit the version in go.mod directly, save, then run `go mod tidy`. However, if you need to grab a specific branch/version/latest, you can `go get <module-path>@<version>`. Note that you should very rarely need `go get -u` because it updates *all* direct and indirect dependencies [[ref](https://github.com/golang/go/wiki/Modules#how-to-upgrade-and-downgrade-dependencies)].
