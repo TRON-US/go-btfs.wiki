@@ -10,10 +10,13 @@ Then follow these PR guidelines:
 
 1. Make a PR in the bottom most module, which is `go-btfs-chunker`.
     - If the changing module has not been forked by TRON-US:
-        - 1) If the forked repo name contains `ipfs`, e.g., `xxx-ipfs-yyy`, rename to `xxx-btfs-yyy`.
-        - 2) If the forked / existing repo is not public, ask TRON-US owner to change the visibility to public.
-        - 3) After forking, submit PR to update LICENSE, README, go.mod top-level path, and imports (`github.com/ipfs/xxx` -> `github.com/TRON-US/xxx`).
-        - 4) After merging, draft a new release with at least a minor version bump.
+        - 1) Fork and add `go-btfs` team with write access.
+        - 2) If forked code needs to be based on a specific release (other than `master`), branch off the desired tag and push to `BTFS` branch.
+        - 3) Set up [branch protection rules](https://drive.google.com/file/d/1wUl2pVMryWPCu59RBUfntT7xsz5PbHyl/view) on `master` (and `BTFS` if needed).
+        - 4) If the forked repo name contains `ipfs`, e.g., `xxx-ipfs-yyy`, rename to `xxx-btfs-yyy`.
+        - 5) If the forked / existing repo is not public, ask TRON-US owner to change the visibility to public.
+        - 6) After forking, submit PR to update LICENSE, README, go.mod top-level path, and imports (`github.com/ipfs/xxx` -> `github.com/TRON-US/xxx`).
+        - 7) After merging, draft a new release with at least a minor version bump.
     - Make a PR with changes to `go-btfs-chunker`. **Make sure `replace` lines are removed from go.mod and run `go mod tidy`.**
 2. After approval and merge, draft a new release on `go-btfs-chunker` with at least a patch version bump (consult other team members about a minor or major version bump). For example, v1.2.3.
 3. Make a PR in the next level-up module, which is `go-unixfs`. Follow the same instructions as Step 1. Then modify go.mod to have `github.com/TRON-US/go-btfs-chunker v1.2.3`.
