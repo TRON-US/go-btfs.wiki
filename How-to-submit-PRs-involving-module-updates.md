@@ -11,7 +11,7 @@ Then follow these PR guidelines:
 1. Make a PR in the bottom most module, which is `go-btfs-chunker`.
     - If the changing module has not been forked by TRON-US:
         - 1) Fork and add `go-btfs` team with write access.
-        - 2) If forked code needs to be based on a specific release (other than `master`), branch off the desired tag and push to `BTFS` branch.
+        - 2) If forked code needs to be based on a specific release (other than `master`), branch off the desired tag and push to `BTFS` branch. Set `BTFS` as default branch in settings.
         - 3) Set up [branch protection rules](https://drive.google.com/file/d/1wUl2pVMryWPCu59RBUfntT7xsz5PbHyl/view) on `master` (and `BTFS` if needed).
         - 4) If the forked repo name contains `ipfs`, e.g., `xxx-ipfs-yyy`, rename to `xxx-btfs-yyy`.
         - 5) If the forked / existing repo is not public, ask TRON-US owner to change the visibility to public.
