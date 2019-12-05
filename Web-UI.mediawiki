@@ -8,4 +8,6 @@ Use [http://localhost:5001/api/v0/id API V0 ID request] to get the JSON that inc
 * Addresses
 * AgentVersion
 * ProtocolVersion
-* DaemonProcessID - -1 if this process isn't a daemon, the process ID of this process if it is a daemon
+* DaemonProcessID
+** '''-1''' if this process isn't a daemon
+** the '''process ID of this process''' if it is a daemon
