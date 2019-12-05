@@ -3,11 +3,13 @@ This page documents the web UI of the BTFS process.
 == Finding the Process ID of the Running Daemon ==
 
 Use [http://localhost:5001/api/v0/id API V0 ID request] to get the JSON that includes:
-* ID
-* PublicKey
-* Addresses
-* AgentVersion
-* ProtocolVersion
-* DaemonProcessID
-** '''-1''' if this process isn't a daemon
+* <code>ID</code>
+* <code>PublicKey</code>
+* <code>Addresses</code>
+* <code>AgentVersion</code>
+* <code>ProtocolVersion</code>
+* <code>DaemonProcessID</code>
+** <code>-1</code> if this process isn't a daemon
 ** the '''process ID of this process''' if it is a daemon
+
+This information is also available by running <code>btfs id</code>, but <code>DaemonProcessID</code> will be <code>-1</code> since the process launched this way won't be a daemon.
