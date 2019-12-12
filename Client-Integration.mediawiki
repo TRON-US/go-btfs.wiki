@@ -1,4 +1,4 @@
-This page documents the web UI of the BTFS process.
+This page documents the client integrations of the BTFS process.
 
 == Finding the Process ID of the Running Daemon ==
 
